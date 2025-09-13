@@ -1,0 +1,232 @@
+{
+	"annotations": {
+		"list": []
+	},
+	"panels": [
+		{
+			"type": "timeseries",
+			"title": "RPS (Requests per second)",
+			"targets": [
+				{
+					"expr": "rate(app_requests_total[1m])",
+					"legendFormat": "RPS",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 0,
+				"y": 0,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Average Response Time (s)",
+			"targets": [
+				{
+					"expr": "rate(app_request_duration_seconds_sum[1m]) / rate(app_request_duration_seconds_count[1m])",
+					"legendFormat": "avg",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 12,
+				"y": 0,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "95th Percentile Response Time (s)",
+			"targets": [
+				{
+					"expr": "histogram_quantile(0.95, rate(app_request_duration_seconds_bucket[1m]))",
+					"legendFormat": "p95",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 0,
+				"y": 8,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "99th Percentile Response Time (s)",
+			"targets": [
+				{
+					"expr": "histogram_quantile(0.99, rate(app_request_duration_seconds_bucket[1m]))",
+					"legendFormat": "p99",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 12,
+				"y": 8,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Total Requests",
+			"targets": [
+				{
+					"expr": "app_requests_total",
+					"legendFormat": "total",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 0,
+				"y": 16,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "CPU Usage (seconds)",
+			"targets": [
+				{
+					"expr": "rate(process_cpu_seconds_total[1m])",
+					"legendFormat": "CPU",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 12,
+				"y": 16,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Memory Usage (bytes)",
+			"targets": [
+				{
+					"expr": "process_resident_memory_bytes",
+					"legendFormat": "RAM",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 0,
+				"y": 24,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Virtual Memory (bytes)",
+			"targets": [
+				{
+					"expr": "process_virtual_memory_bytes",
+					"legendFormat": "VMem",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 12,
+				"y": 24,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Open File Descriptors",
+			"targets": [
+				{
+					"expr": "process_open_fds",
+					"legendFormat": "FDs",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 0,
+				"y": 32,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "Max File Descriptors",
+			"targets": [
+				{
+					"expr": "process_max_fds",
+					"legendFormat": "maxFDs",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 12,
+				"y": 32,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "GC Collections",
+			"targets": [
+				{
+					"expr": "python_gc_collections_total",
+					"legendFormat": "Gen {{generation}}",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 0,
+				"y": 40,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "GC Objects Collected",
+			"targets": [
+				{
+					"expr": "python_gc_objects_collected_total",
+					"legendFormat": "Gen {{generation}}",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 12,
+				"y": 40,
+				"w": 12,
+				"h": 8
+			}
+		},
+		{
+			"type": "timeseries",
+			"title": "GC Uncollectable Objects",
+			"targets": [
+				{
+					"expr": "python_gc_objects_uncollectable_total",
+					"legendFormat": "Gen {{generation}}",
+					"refId": "A"
+				}
+			],
+			"gridPos": {
+				"x": 0,
+				"y": 48,
+				"w": 12,
+				"h": 8
+			}
+		}
+	],
+	"schemaVersion": 36,
+	"title": "Flask Full Metrics Dashboard",
+	"version": 1,
+	"refresh": "10s"
+}
